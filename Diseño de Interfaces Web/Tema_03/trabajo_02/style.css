@@ -16,6 +16,12 @@ body {
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
+h2 {
+    color: var(--naranja);
+    font-weight: bold;
+    text-align: center;
+}
+
 /* Cabecera */
 .cabecera {
     width: 100%;
@@ -97,7 +103,7 @@ body {
 
 .barra-nav img {
     width: 20px;
-    height: auot;
+    height: auto;
     display: block;
 }
 
@@ -140,7 +146,7 @@ body {
 
 .contenido p {
     max-width: 620px;
-    margin: 14px, 0, 20px;
+    margin: 14px 0 20px;
 }
 
 .btn-participa {
@@ -148,7 +154,7 @@ body {
     background-color: var(--naranja);
     color: #ffffff;
     padding: 10px 20px;
-    border-radius: 6pc;
+    border-radius: 6px;
     font-weight: bold;
 }
 
@@ -160,11 +166,11 @@ body {
     padding: 45px 0 12px;
 }
 
-.contenedor-seccion h2 {
+/* .contenedor-seccion h2 {
     color: var(--naranja);
     font-weight: bold;
     text-align: center;
-}
+} */
 
 /* Tarjetas */
 .tarjetas {
@@ -215,7 +221,7 @@ body {
 }
 
 .tarjeta-producto {
-    border: 1 solid #e5e5e5;
+    border: 1px solid #e5e5e5;
     padding: 14px;
     background-color: #ffffff;
     display: flex;
@@ -278,4 +284,67 @@ body {
     width: 18px;
     height: 18px;
     object-fit: contain;
+}
+
+/* servicio sin igual */
+.servicio-sin-igual {
+    border-top: 1px solid #eeeeee;
+    margin-top: 30px;
+}
+
+.contenedor-servicio {
+    width: 80%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 45px 0 12px;
+}
+
+.contenedor-servicio P {
+    color: var(--gris);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    margin: 0 0 28px;
+}
+
+.contenedor-servicio img {
+    display: block;
+    width: 480px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 50%;
+}
+
+/* Encuentranos */
+.contenedor-encuentranos p {
+    text-align: center;
+}
+
+.contenedor-encuentranos h3 {
+    color: var(--naranja);
+    text-align: center;
+}
+
+/* footer */
+.contenedor-footer {
+    background-color: var(--CopyrightFoooter);
+    text-align: center;
+    padding: 18px 10px;
+}
+
+.contenedor-footer h4 {
+    color: var(--naranja);
+    font-weight: normal;
+    margin: 0 0 6px;
+}
+
+.contenedor-footer h4 a {
+    color: var(--naranja);
+    text-decoration: none;
+}
+
+.contenedor-footer p {
+    color: var(--gris);
+    margin: 0;
+    font-size: 0.9rem;
 }
