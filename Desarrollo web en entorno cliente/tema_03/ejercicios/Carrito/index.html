@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Cesta de la compra</title>
+        <link rel="stylesheet" href="miestilo.css" />
+        <script defer src="miscript.js" defer></script>
+    </head>
+
+    <body>
+        <h1>Tienda</h1>
+
+        <div class="tienda">
+            <section id="productos" class="productos"></section>
+
+            <aside id="carrito" class="carrito oculto">
+                <h2>Tu carrito</h2>
+                <div id="lineas-carrito">
+                    <span class="nombre"></span>
+                    <span class="cantidad"></span>
+                    <span class="precio"></span>
+                    <button onclick="borrar(this)">X</button>
+                </div>
+                <div class="carrito-pie">
+                    <p class="total">Total: <span id="total">0.00</span> €</p>
+                    <button id="btn-comprar-final">Comprar</button>
+                </div>
+            </aside>
+        </div>
+
+        <template id="template-producto">
+            <article class="tarjeta">
+                <h3 class="nombre"></h3>
+                <p class="precio"></p>
+                <button class="btn-comprar" onclick="anadirAlCarrito(this)">Comprar</button>
+            </article>
+        </template>
+    </body>
+</html>
