@@ -24,6 +24,7 @@ h2 {
 
 /* Cabecera */
 .cabecera {
+    position: relative;
     width: 100%;
     padding: 12px 30px;
     display: flex;
@@ -49,20 +50,19 @@ h2 {
     font-weight: bold;
 }
 
-.contenido-padre {
-    height: 80vh;
-    background-image: url("images/light_bulb.jpg");
-    height: 60%;
-}
-
 /* Barra naranja de navegación */
 .barra-nav {
-    background-color: var(--naranja);
-    padding: 8px 24px;
-    border-radius: 999px;
-    display: inline-flex;
+    position: absolute;
+    display: flex;
+    width: 25%;
+    m
+    justify-content: center;
     align-items: center;
-    margin-bottom: -35px;
+    background-color: var(--naranja);
+    height: 5vh;
+    border-radius: 30px;
+    transform: translateY(50%);
+    gap: 20px;
 }
 
 .barra-nav ul {
