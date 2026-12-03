@@ -188,7 +188,6 @@ h2 {
 
 .tarjeta-paso span {
     position: absolute;
-    z-index: 2;
     color: #ffffff;
     font-size: 1.5rem;
     font-weight: 500;
