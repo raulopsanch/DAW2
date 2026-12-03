@@ -63,7 +63,6 @@ h2 {
     display: inline-flex;
     align-items: center;
     margin-bottom: -35px;
-    z-index: 10;
 }
 
 .barra-nav ul {
