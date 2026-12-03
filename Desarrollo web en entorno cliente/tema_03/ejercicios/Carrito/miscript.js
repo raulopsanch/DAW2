@@ -9,20 +9,50 @@ const productos = [
 // Estado del carrito: id del producto -> { producto, cantidad }
 const carrito = new Map();
 
-function crearTarjetaProducto(producto) {}
-
 function anadirAlCarrito(boton) {
-    const id = parseInt(boton.dataset.id);
+    const id = boton.dataset.id;
+    const producto = productos.find((p) => p.id == id);
 
-    const producto = productos.find((p) => (p.id = id));
+    if (carrito.has(id)) {
+        carrito.get(id).cantidad++;
+    } else {
+        carrito.set(id, { ...producto, cantidad: 1 });
+    }
 
     document.querySelector("#carrito").classList.remove("oculto");
-    document.querySelector("#lineas-carrio").innerHTML = `<p>${producto.nombre}</p>`;
+    renderizarCarrito();
+}
+
+function borrar(boton) {
+    const id = boton.dataset.id;
+    const producto = productos.find((p) => (p.id = id));
+
+    if (carrito.has(id)) {
+        if (carrito.get(id).cantidad > 1) {
+            carrito.get(id).cantidad--;
+        } else {
+            carrito.delete(id);
+        }
+    }
+    renderizarCarrito();
 }
 
 function crearLineaCarrito(id, { producto, cantidad }) {}
 
-function renderizarCarrito() {}
+function renderizarCarrito() {
+    document.querySelector("#lineas-carrito").innerHTML = "";
+
+    for (const [id, linea] of carrito) {
+        const template = document.querySelector("#lineaCarrito");
+        const clon = template.content.cloneNode(true);
+        clon.querySelector(".nombre").textContent = linea.nombre;
+        clon.querySelector(".cantidad").textContent = linea.cantidad;
+        clon.querySelector(".precio").textContent = linea.precio;
+        clon.querySelector(".button").dataset.id = linea.id;
+
+        document.querySelector("#lineas-carrito").append(clon);
+    }
+}
 
 productos.forEach(function (producto) {
     let template = document.querySelector("#template-producto");

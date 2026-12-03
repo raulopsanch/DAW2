@@ -16,12 +16,7 @@
 
             <aside id="carrito" class="carrito oculto">
                 <h2>Tu carrito</h2>
-                <div id="lineas-carrito">
-                    <span class="nombre"></span>
-                    <span class="cantidad"></span>
-                    <span class="precio"></span>
-                    <button onclick="borrar(this)">X</button>
-                </div>
+                <div id="lineas-carrito"></div>
                 <div class="carrito-pie">
                     <p class="total">Total: <span id="total">0.00</span> €</p>
                     <button id="btn-comprar-final">Comprar</button>
@@ -35,6 +30,15 @@
                 <p class="precio"></p>
                 <button class="btn-comprar" onclick="anadirAlCarrito(this)">Comprar</button>
             </article>
+        </template>
+
+        <template id="lineaCarrito">
+            <div class="linea-carrito">
+                <span class="nombre"></span>
+                <span class="cantidad"></span>
+                <span class="precio"></span>
+                <button class="button" onclick="borrar(this)">X</button>
+            </div>
         </template>
     </body>
 </html>
