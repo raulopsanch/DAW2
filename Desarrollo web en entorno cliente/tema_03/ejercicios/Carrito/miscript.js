@@ -52,6 +52,10 @@ function renderizarCarrito() {
 
         document.querySelector("#lineas-carrito").append(clon);
     }
+
+    if (carrito.size == 0) {
+        document.querySelector("#carrito").classList.add("oculto");
+    }
 }
 
 productos.forEach(function (producto) {
