@@ -260,6 +260,10 @@ footer {
         border-radius: 0px;
     }
 
+    nav a {
+        font-size: 0.8rem;
+    }
+
     .contenido-hero h1 {
         font-size: 1.3rem;
         transform: translate((-50%));
