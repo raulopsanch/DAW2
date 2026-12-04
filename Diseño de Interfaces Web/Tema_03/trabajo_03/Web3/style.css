@@ -248,3 +248,35 @@ footer {
 .footer-columna ul li a:hover {
     color: var(--verdeClaro);
 }
+
+/* version móvil */
+@media (max-width: 768px) {
+    header img {
+        margin: 0 auto;
+    }
+
+    nav {
+        width: 100%;
+        border-radius: 0px;
+    }
+
+    .contenido-hero h1 {
+        font-size: 1.3rem;
+        transform: translate((-50%));
+    }
+
+    .contenido-hero h2 {
+        font-size: 0.8rem;
+        transform: translate((-50%));
+    }
+
+    .contenido-hero p {
+        font-size: 0.6rem;
+        transform: translate((-50%));
+    }
+
+    .boton-hero {
+        padding: 10px 40px 12px 28px;
+        font-size: 0.8rem;
+    }
+}
