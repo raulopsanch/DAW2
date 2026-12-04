@@ -55,7 +55,7 @@ h2 {
     position: absolute;
     display: flex;
     width: 25%;
-    m
+    left: 72%;
     justify-content: center;
     align-items: center;
     background-color: var(--naranja);
