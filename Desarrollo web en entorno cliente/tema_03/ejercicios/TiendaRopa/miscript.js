@@ -73,5 +73,31 @@ function seleccionarPrenda(imagen) {
     clon.querySelector("h2").textContent = datosPrenda.nombre;
     clon.querySelector(".descripcion").textContent = datosPrenda.descripcion;
 
+    for (const talla of datosPrenda.tallas) {
+        const cuadrado = document.createElement("span");
+        cuadrado.classList.add("talla");
+        cuadrado.textContent = talla;
+        clon.querySelector(".tallas").append(cuadrado);
+    }
+
+    for (const registro of datosPrenda.disponibilidad) {
+        const [ciudad, disponible] = registro.split(";");
+
+        const etiqueta = document.createElement("span");
+        etiqueta.classList.add("localidad");
+        etiqueta.textContent = ciudad;
+        if (disponible == "NO") {
+            etiqueta.classList.add("agotada");
+        }
+
+        const losSi = datosPrenda.disponibilidad.filter((registro) => registro.split(";")[1] == "SI");
+        const tamañoSi = losSi.length;
+        clon.querySelector(
+            ".resumen"
+        ).textContent = `Disponible en ${tamañoSi} de ${datosPrenda.disponibilidad.length}`;
+
+        clon.querySelector(".localidades").append(etiqueta);
+    }
+
     document.querySelector("#detalle").append(clon);
 }
