@@ -1,0 +1,77 @@
+const prendas = [
+    {
+        id: 1,
+        nombre: "Camiseta básica",
+        imagen: "img/camiseta.svg",
+        descripcion: "Camiseta de algodón de manga corta y corte recto.",
+        tallas: ["S", "M", "L", "XL"],
+        disponibilidad: ["Zafra;SI", "Badajoz;SI", "Mérida;NO", "Sevilla;SI"],
+    },
+    {
+        id: 2,
+        nombre: "Vaqueros slim",
+        imagen: "img/vaqueros.svg",
+        descripcion: "Pantalón vaquero de corte ajustado con cinco bolsillos.",
+        tallas: ["38", "40", "42", "44"],
+        disponibilidad: ["Zafra;NO", "Badajoz;SI", "Mérida;SI", "Cáceres;NO", "Sevilla;SI"],
+    },
+    {
+        id: 3,
+        nombre: "Vestido de verano",
+        imagen: "img/vestido.svg",
+        descripcion: "Vestido ligero y vaporoso, ideal para los días de calor.",
+        tallas: ["XS", "S", "M"],
+        disponibilidad: ["Zafra;SI", "Badajoz;NO", "Mérida;NO"],
+    },
+    {
+        id: 4,
+        nombre: "Sudadera con capucha",
+        imagen: "img/sudadera.svg",
+        descripcion: "Sudadera de felpa con capucha y bolsillo canguro.",
+        tallas: ["S", "M", "L", "XL", "XXL"],
+        disponibilidad: ["Zafra;SI", "Badajoz;SI", "Mérida;SI", "Cáceres;SI"],
+    },
+    {
+        id: 5,
+        nombre: "Gorra deportiva",
+        imagen: "img/gorra.svg",
+        descripcion: "Gorra ajustable con visera curva y cierre trasero.",
+        tallas: ["M", "L"],
+        disponibilidad: ["Zafra;NO", "Badajoz;NO", "Mérida;NO", "Cáceres;NO", "Sevilla;SI"],
+    },
+];
+
+prendas.forEach(function (prenda) {
+    let template = document.querySelector("#plantilla-miniatura");
+    const clon = template.content.cloneNode(true);
+
+    clon.querySelector("img").src = prenda.imagen;
+    clon.querySelector("img").alt = prenda.mombre;
+    clon.querySelector(".prenda").dataset.id = prenda.id;
+
+    document.querySelector("#catalogo").append(clon);
+});
+
+function seleccionarPrenda(imagen) {
+    document.querySelector("#detalle").innerHTML = "";
+
+    const arrayPrendas = document.querySelectorAll("#catalogo .prenda");
+    for (const prenda of arrayPrendas) {
+        prenda.classList.remove("seleccionada");
+    }
+    imagen.classList.add("seleccionada");
+
+    const id = imagen.dataset.id;
+
+    const datosPrenda = prendas.find((elemento) => elemento.id == id);
+
+    document.querySelector("#detalle").classList.remove("oculto");
+
+    const template = document.querySelector("#plantilla-detalle");
+    const clon = template.content.cloneNode(true);
+
+    clon.querySelector("h2").textContent = datosPrenda.nombre;
+    clon.querySelector(".descripcion").textContent = datosPrenda.descripcion;
+
+    document.querySelector("#detalle").append(clon);
+}

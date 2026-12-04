@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+        <link rel="stylesheet" href="miestilo.css" />
+        <script defer src="miscript.js"></script>
+    </head>
+
+    <body>
+        <h1>Catálogo de ropa</h1>
+
+        <div id="catalogo" class="catalogo"></div>
+
+        <section id="detalle" class="detalle oculto"></section>
+
+        <template id="plantilla-miniatura">
+            <div class="prenda" onclick="seleccionarPrenda(this)">
+                <img src="" alt="" />
+            </div>
+        </template>
+
+        <template id="plantilla-detalle">
+            <h2></h2>
+            <p class="descripcion"></p>
+
+            <h3>Tallas</h3>
+            <div class="tallas"></div>
+
+            <h3>Disponibilidad</h3>
+            <p class="resumen"></p>
+            <div class="localidades"></div>
+        </template>
+    </body>
+</html>
