@@ -8,6 +8,12 @@
             body {
                 padding-left: 100px;
                 padding-top: 40px;
+                padding-right: 100px;
+            }
+
+            .cabecera {
+                display: flex;
+                justify-content: space-between;
             }
 
             table {
@@ -16,7 +22,10 @@
         </style>
     </head>
     <body>
-        <h1>Matrícula de DAW</h1>
+        <header class="cabecera">
+            <h1>Matrícula de DAW</h1>
+            <h1>Raúl López Sánchez</h1>
+        </header>
 
         <form action="datos.php" method="get">
             <label>Nombre</label> <input type="text" name="nombre" /> <label>Apellidos</label>
