@@ -72,9 +72,9 @@ nav a:hover {
 
 .contenido-hero {
     position: absolute;
-    top: 35%;
-    left: 10%;
-    transform: translate((-50%));
+    top: 28%;
+    left: 8%;
+    max-width: 55%;
 }
 
 .contenido-hero h1 {
@@ -116,8 +116,8 @@ nav a:hover {
 
 .lista-productos {
     display: flex;
-    margin-left: auto;
-    margin-right: auto;
+    justify-content: center;
+    flex-wrap: wrap;
     gap: 24px;
 }
 
@@ -261,32 +261,47 @@ footer {
     }
 
     nav a {
-        font-size: 0.8rem;
+        font-size: 0.4rem;
+    }
+
+    .contenido-hero {
+        top: 14%;
+        left: 6%;
+        max-width: 56%;
+    }
+
+    .contenido-hero br {
+        display: none;
     }
 
     .contenido-hero h1 {
-        font-size: 1.3rem;
-        transform: translate((-50%));
+        font-size: 1.15rem;
+        margin-bottom: 4px;
     }
 
     .contenido-hero h2 {
-        font-size: 0.8rem;
-        transform: translate((-50%));
+        font-size: 0.72rem;
+        line-height: 1.25;
     }
 
     .contenido-hero p {
-        font-size: 0.6rem;
-        transform: translate((-50%));
+        font-size: 0.56rem;
+        line-height: 1.3;
+        margin-top: 6px;
     }
 
     .boton-hero {
-        padding: 10px 40px 12px 28px;
-        font-size: 0.8rem;
+        padding: 7px 24px 9px 18px;
+        font-size: 0.65rem;
+        margin-top: 8px;
+    }
+
+    .productos-destacados {
+        margin-top: 24px;
     }
 
     .lista-productos {
         flex-direction: column;
-        margin-left: auto;
-        margin-right: auto;
+        align-items: center;
     }
 }
