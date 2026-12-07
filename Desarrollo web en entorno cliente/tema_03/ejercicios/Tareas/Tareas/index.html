@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tareas pendientes</title>
+    <link rel="stylesheet" href="miestilo.css">
+    <script defer src="miscript.js"></script>
+
+
+</head>
+
+<body>
+    <h1>Tareas pendientes</h1>
+
+    <div id="semana" class="semana"></div>
+    <p id="aviso-dia" class="aviso oculto">No hay tareas para este día</p>
+
+    <ul id="listaTareas"></ul>
+
+    <template id="templateDia">
+        <div class="dia" onclick="seleccionarDia(this)">
+            <span class="nombre-dia"></span>
+            <span class="numero-dia"></span>
+        </div>
+    </template>
+
+    <template id="templateTarea">
+        <li class="tarea">
+            <span class="nombre"></span>
+            <button type="button" class="prioridad" onclick="cambiarPrioridad(this)">MEDIA</button>
+            <button class="btn-completar" onclick="completar(this)">Completar</button>
+        </li>
+    </template>
+
+</body>
+
+</html>
