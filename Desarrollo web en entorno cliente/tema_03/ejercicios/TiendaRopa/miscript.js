@@ -54,12 +54,19 @@ prendas.forEach(function (prenda) {
 
 function seleccionarPrenda(imagen) {
     document.querySelector("#detalle").innerHTML = "";
+    const prendasSeleccionadas = document.querySelector("#catalogo .prenda.seleccionada");
 
-    const arrayPrendas = document.querySelectorAll("#catalogo .prenda");
+    if (prendasSeleccionadas == null) {
+        imagen.classList.add("seleccionada");
+    } else {
+        prendasSeleccionadas.classList.remove("seleccionada");
+    }
+
+    /* const arrayPrendas = document.querySelectorAll("#catalogo .prenda");
     for (const prenda of arrayPrendas) {
         prenda.classList.remove("seleccionada");
     }
-    imagen.classList.add("seleccionada");
+    imagen.classList.add("seleccionada"); */
 
     const id = imagen.dataset.id;
 
