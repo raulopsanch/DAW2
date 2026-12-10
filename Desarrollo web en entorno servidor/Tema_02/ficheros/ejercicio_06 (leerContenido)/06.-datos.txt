@@ -1,0 +1,3 @@
+Estamos probando
+el uso de archivos2
+en PHP

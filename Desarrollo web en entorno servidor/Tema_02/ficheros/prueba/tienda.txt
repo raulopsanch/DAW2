@@ -1,0 +1,4 @@
+Nombre: ordenador | Precio: 1500€ | Stock: 15
+Nombre: teclado | Precio: 50€ | Stock: 250
+Nombre: raton | Precio: 25€ | Stock: 150
+Nombre: pantalla | Precio: 750€ | Stock: 80
