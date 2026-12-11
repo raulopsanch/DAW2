@@ -9,84 +9,69 @@ const tareas = [
     "Corregir errores del simulacro;Limpiar código comentado",
 ];
 
-const template = document.querySelector("#templateDia");
-const hoy = new Date();
+function cargarSemana() {
+    const hoy = new Date();
 
-for (let i = 0; i < 7; i++) {
-    const fecha = new Date(hoy);
-    fecha.setDate(hoy.getDate() + i);
+    for (let i = 0; i < 7; i++) {
+        const diaSemana = hoy.getDay();
+        const numDia = hoy.getDate();
 
-    const clon = template.content.cloneNode(true);
-    const elementoDia = clon.querySelector(".dia");
+        const template = document.querySelector("#templateDia");
+        const clon = template.content.cloneNode(true);
 
-    elementoDia.dataset.id = i;
-    clon.querySelector(".nombre-dia").textContent = dias[fecha.getDay()];
-    clon.querySelector(".numero-dia").textContent = fecha.getDate();
+        clon.querySelector(".nombre-dia").textContent = dias[diaSemana];
+        clon.querySelector(".numero-dia").textContent = numDia;
+        clon.querySelector(".dia").dataset.id = i;
+        document.querySelector(".semana").append(clon);
 
-    document.querySelector("#semana").append(clon);
+        hoy.setDate(hoy.getDate() + 1);
+    }
 }
 
-function seleccionarDia(elemento) {
-    const marcadoAnterior = document.querySelector("#semana .dia.hoy");
-    if (marcadoAnterior) {
-        marcadoAnterior.classList.remove("hoy");
-    }
-
-    elemento.classList.add("hoy");
-
-    const indiceDia = elemento.dataset.id;
-    const listaTareas = document.querySelector("#listaTareas");
+function seleccionarDia(cuadradoDia) {
+    const id = cuadradoDia.dataset.id;
     const avisoDia = document.querySelector("#aviso-dia");
-    const templateTarea = document.querySelector("#templateTarea");
+    const template = document.querySelector("#templateTarea");
+    const listaTareas = document.querySelector("#listaTareas");
 
-    listaTareas.innerHTML = "";
+    avisoDia.classList.add("oculto");
+    listaTareas.textContent = "";
 
-    const textoTareas = tareas[indiceDia];
+    const anteriorSeleccionado = document.querySelector(".hoy");
+    if (anteriorSeleccionado) {
+        anteriorSeleccionado.classList.remove("hoy");
+    }
+    cuadradoDia.classList.add("hoy");
 
-    if (!textoTareas) {
+    if (tareas[id] == undefined) {
         avisoDia.classList.remove("oculto");
         return;
     }
 
-    avisoDia.classList.add("oculto");
-
-    const listaItems = textoTareas.split(";");
-
-    for (const nombreTarea of listaItems) {
-        const tareaLimpia = nombreTarea.trim();
-        if (!tareaLimpia) continue;
-
-        const clon = templateTarea.content.cloneNode(true);
-        clon.querySelector(".nombre").textContent = tareaLimpia;
+    const tareasSeleccionadas = tareas[id].split(";");
+    for (const tareaActual of tareasSeleccionadas) {
+        //* tareaActual es cada tarea individual
+        const clon = template.content.cloneNode(true);
+        clon.querySelector(".nombre").textContent = tareaActual;
         listaTareas.append(clon);
     }
 }
 
-function cambiarPrioridad(boton) {
-    const entrada = prompt("Introduce la prioridad (ALTA, BAJA o MEDIA");
+function cambiarPrioridad(btnPrioridad) {
+    const nuevaPrioridad = prompt("Introduce la prioridad (ALTA, BAJA o MEDIA");
 
-    if (entrada === null || entrada.trim() === "") {
+    if (!nuevaPrioridad) {
         alert("NO has introducido ninguna prioridad.");
         return;
     }
-
-    const prioridad = entrada.trim().toUpperCase();
-    const prioridadesValidad = ["ALTA", "MEDIA", "BAJA"];
-
-    if (!prioridadesValidad.includes(prioridad)) {
-        alert("Pioridad no válida. Escribre ALTA, MEDIA o BAJA.");
-        return;
-    }
-
-    boton.textContent = prioridad;
-    boton.classList.remove("alta", "media", "baja");
-    boton.classList.add(prioridad.toLowerCase());
+    btnPrioridad.classList.remove("alta", "media", "baja");
+    btnPrioridad.classList.add(nuevaPrioridad.toLowerCase());
+    btnPrioridad.textContent = nuevaPrioridad.toUpperCase();
 }
 
-function completar(boton) {
-    const tarjetaTarea = boton.closest(".tarea");
-
-    if (!tarjetaTarea) return;
-
-    tarjetaTarea.classList.toggle("completada");
+function completar(btnCompletar) {
+    btnCompletar.closest(".tarea").classList.add("completada");
+    btnCompletar.textContent = "Completada";
 }
+
+cargarSemana();
