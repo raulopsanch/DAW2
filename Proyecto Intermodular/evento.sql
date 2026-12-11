@@ -2,8 +2,8 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Servidor: 127.0.0.1
--- Tiempo de generación: 11-12-2026 a las 14:50:26
+-- Servidor: localhost
+-- Tiempo de generación: 11-12-2026 a las 21:29:00
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -24,26 +24,20 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
--- Estructura de tabla para la tabla `categoria`
+-- Estructura de tabla para la tabla `evento`
 --
 
-CREATE TABLE `categoria` (
+CREATE TABLE `evento` (
   `id` int(11) NOT NULL,
-  `nombre` varchar(255) NOT NULL,
-  `activo` tinyint(1) NOT NULL DEFAULT 1
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `organizador`
---
-
-CREATE TABLE `organizador` (
-  `id` int(11) NOT NULL,
-  `usuario_id` int(11) NOT NULL,
-  `nombre_publico` varchar(255) NOT NULL,
-  `tipo_entidad` varchar(100) NOT NULL
+  `organizador_id` int(11) NOT NULL,
+  `categoria_id` int(11) NOT NULL,
+  `titulo` varchar(150) NOT NULL,
+  `descripcion` text NOT NULL,
+  `fecha_hora` datetime NOT NULL,
+  `lugar` varchar(150) NOT NULL,
+  `aforo` int(11) NOT NULL,
+  `modalidad` varchar(150) NOT NULL,
+  `estado` varchar(10) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -51,32 +45,21 @@ CREATE TABLE `organizador` (
 --
 
 --
--- Indices de la tabla `categoria`
+-- Indices de la tabla `evento`
 --
-ALTER TABLE `categoria`
-  ADD PRIMARY KEY (`id`);
-
---
--- Indices de la tabla `organizador`
---
-ALTER TABLE `organizador`
+ALTER TABLE `evento`
   ADD PRIMARY KEY (`id`),
-  ADD KEY `usuario_id` (`usuario_id`);
+  ADD KEY `organizador_id` (`organizador_id`),
+  ADD KEY `categoria_id` (`categoria_id`);
 
 --
 -- AUTO_INCREMENT de las tablas volcadas
 --
 
 --
--- AUTO_INCREMENT de la tabla `categoria`
+-- AUTO_INCREMENT de la tabla `evento`
 --
-ALTER TABLE `categoria`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT de la tabla `organizador`
---
-ALTER TABLE `organizador`
+ALTER TABLE `evento`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 COMMIT;
 
