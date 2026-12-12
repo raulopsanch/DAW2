@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Hipotecas</title>
+    <link rel="stylesheet" href="miestilo.css">
+    <script defer src="miscript.js"></script>
+</head>
+
+<body>
+    <h1>Gestión de Hipotecas</h1>
+
+    <div id="galeria" class="galeria">
+        <!-- Aquí van las imágenes de las casas disponibles -->
+    </div>
+
+    <div id="detalle" class="detalle-fila oculto">
+        <div class="detalle">
+            <h2 id="detalle-nombre"></h2>
+            <p id="detalle-descripcion"></p>
+            <p><strong>Precio:</strong> <span id="detalle-precio"></span> €</p>
+            <p>
+                <label for="input-dias"><strong>Días para pagar:</strong></label>
+                <input type="number" id="input-dias" value="1000" min="1" max="36500" step="1">
+                <button type="button" id="btn-calcular" onclick="calcularHipoteca()">Calcular</button>
+            </p>
+            <button id="btn-comprar" onclick="comprarCasa(this)">Comprar</button>
+        </div>
+
+        <aside class="plazo-fijo">
+            <h3 id="plazo-titulo"></h3>
+            <dl>
+                <dt>Duración</dt>
+                <dd id="plazo-duracion"></dd>
+                <dt>Precio al año</dt>
+                <dd id="plazo-precio-anual"></dd>
+                <dt>Fin del pago</dt>
+                <dd id="plazo-fin"></dd>
+            </dl>
+        </aside>
+    </div>
+
+    <!-- Zona de templates -->
+    <template id="template-casa">
+        <div class="casa-img-container casa">
+            <span class="casa-ciudad"></span>
+            <div class="foto">
+                <img class="casa-img" src="" alt="" onclick="seleccionarCasa(this)">
+            </div>
+            <span class="casa-precio"></span>
+        </div>
+    </template>
+</body>
+
+</html>
