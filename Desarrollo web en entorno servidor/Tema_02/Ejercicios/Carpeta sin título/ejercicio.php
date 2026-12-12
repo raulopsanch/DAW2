@@ -1,23 +1,17 @@
 <?php
-    $num1 = rand(0, 50);
-    $num2 = rand(0, 50);
-    $num3 = rand(0, 50);
-    $num4 = rand(0, 50);
+    for ($i = 0; $i < 11; $i++) {
+        for ($j = 0; $j < $i; $j++) {
+            echo " * ";
+        }
+        echo "<br />";
+    }
 
-    echo "Número 1: " . $num1 . "<br />";
-    echo "Número 2: " . $num2 . "<br />";
-    echo "Número 3: " . $num3 . "<br />";
-    echo "Número 4: " . $num4 . "<br />";
-    echo "<br />";
-    echo "<br />";
+    echo "<br /> <br />";
 
-    if (($num1 > $num2) && ($num1 > $num3) && ($num1 > $num4)) {
-        echo $num1 . " es el mayor de los cuatro números";
-    } elseif (($num2 > $num1) && ($num2 > $num3) && ($num2 > $num4)) {
-        echo $num2 . " es el mayor de los cuatro números";
-    } elseif (($num3 > $num1) && ($num3 > $num2) && ($num3 > $num4)) {
-        echo $num3 . " es el mayor de los cuatro números";
-    } else {
-        echo $num4 . " es el mayor de los cuatro números";
+    for ($k = 0; $k < 11; $k++) {
+        for ($l = 0; $l < $k; $l++) {
+            echo $k . "\t";
+        }
+        echo "<br />";
     }
 ?>
