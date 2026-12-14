@@ -36,13 +36,12 @@ nav {
     display: flex;
     width: 70%;
     background-color: var(--azuladoOscuro);
-    justify-content: center;
+    justify-content: space-around;
     align-items: center;
     margin-left: auto;
     margin-right: auto;
     height: 5vh;
     transform: translateY(85%);
-    gap: 175px;
     border-radius: 30px;
 }
 
