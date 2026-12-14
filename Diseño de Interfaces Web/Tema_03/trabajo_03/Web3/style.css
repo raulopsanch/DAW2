@@ -40,9 +40,8 @@ nav {
     align-items: center;
     margin-left: auto;
     margin-right: auto;
-    justify-content: center;
     height: 5vh;
-    transform: translateY(50%);
+    transform: translateY(85%);
     gap: 20px;
     border-radius: 30px;
 }
